@@ -10,6 +10,10 @@ SCORE Guidelines subtly mention the following to include the following in summar
 - Set filters for pruning the graph by keeping only nodes and edges that satisfies filters conditions
 - Most common metrics for social network analysis (SNA), including metrics to assess the overall structure of the network (e.g., measures for density, path length, and overall connectedness), centrality metrics (e.g., degree for undirected graphs and indegree/outdegree for directed graphs) and metrics the assess the level of clustering within a network (e.g., clustering coefficient).
 - Automated test is required. Unit tests must be created as each new code unit is added. Systems tests should be created as each new feature, or user story, is created. All tests should be run after any change, and 100% success rate is expected.
+- Graphs should interactively explored through visualization and analyzed to identify central teammates and clusters.
+- **The system must come with at least one social network (may be the mention graph), one layout algorithm and three SNA metrics**
+- Slack messages will be accessed through the Slack export archive or, better, **the Slack API**.  
+
 
 ## Timeline
 - **16 to 22 Dec, 2017**: Infrastructure creation, enumeration of user stories, architecture and design finalisation, REST API design, selection of technology stack
