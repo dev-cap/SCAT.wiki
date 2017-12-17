@@ -4,7 +4,7 @@ SCORE Guidelines subtly mention the following to include the following in summar
 - **Project velocity graphs over iterations** i.e. use github project boards for each iteration and release; have a working release for each commit
 - **Other such data analysis** i.e. wiki page documents detailing architecture and design, code quality and coverage metrics, acceptance tests
 
-## Basic Requirements Checklist (Source: [Project Description](http://score-contest.org/2018/projects/sna4slack.php)
+## Basic Requirements Checklist (Source: [Project Description](http://score-contest.org/2018/projects/sna4slack.php))
 - Visualize and analyze social networks built upon Slack conversations
 - Visualizations should provide a way to show the network graph, without node overlapping, using one or more layout algorithms.
 - Set filters for pruning the graph by keeping only nodes and edges that satisfies filters conditions
