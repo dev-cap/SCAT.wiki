@@ -5,11 +5,11 @@ To install pytest from the terminal, type
 # Our first test run
 Let’s create a first test file with a simple test function:
 ```python
-# content of test_sample.p
+# content of test_sample.py
 def func(x):
-return x + 1
+    return x + 1
 def test_answer():
-assert func(3) == 5
+    assert func(3) == 5
 ```
 pytest allows you to use the standard python assert for verifying expectations and values in Python tests. If your test function and function to be tested are in two different files then the file should be imported in the testing file. If this assertion fails you will see the return value of the function call:
 ```
@@ -58,12 +58,12 @@ Once you start to have more than a few tests it often makes sense to group tests
 ```python
 # content of test_class.py
 class TestClass(object):
-def test_one(self):
-x = "this"
-assert 'h' in x
-def test_two(self):
-x = "hello"
-assert hasattr(x, 'check')
+    def test_one(self):
+        x = "this"
+        assert 'h' in x
+    def test_two(self):
+        x = "hello"
+        assert hasattr(x, 'check')
 ```
 ## Making use of context-sensitive comparisons
 
@@ -72,9 +72,9 @@ pytest has rich support for providing context-sensitive information when it enco
 ```python
 # content of test_assert2.py
 def test_set_comparison():
-set1 = set("1308")
-set2 = set("8035")
-assert set1 == set2
+    set1 = set("1308")
+    set2 = set("8035")
+    assert set1 == set2
 ```
 if you run this module:
 ```
@@ -144,9 +144,9 @@ You can specify additional plugins to pytest.main:
 # content of myinvoke.py
 import pytest
 class MyPlugin(object):
-def pytest_sessionfinish(self):
-print("*** test run reporting finishing")
-pytest.main(["-qq"], plugins=[MyPlugin()])
+    def pytest_sessionfinish(self):
+        print("*** test run reporting finishing")
+        pytest.main(["-qq"], plugins=[MyPlugin()])
 ```
 # Marking test functions with attributes
 By using the pytest.mark helper you can easily set metadata on your test functions. There are some builtin markers, for example:
@@ -168,8 +168,8 @@ Alternatively, it is also possible to skip imperatively during test execution or
 pytest.skip(reason) function:
 ```python
 def test_function():
-if not valid_config():
-pytest.skip("unsupported configuration")
+    if not valid_config():
+    pytest.skip("unsupported configuration")
 ```
 ### skipif
 
@@ -207,11 +207,11 @@ import pytest
 
 @pytest.mark.windows
 def test_windows_1():
-	assert True
+    assert True
 
 @pytest.mark.mac
 def test_mac_1():
-	assert True
+    assert True
 ```
 Now if I want to run only mac tests then we can write
 ```
@@ -233,8 +233,8 @@ This test will be run but no traceback will be reported when it fails. Instead t
 Alternatively, you can also mark a test as XFAIL from within a test or setup function imperatively:
 ```python
 def test_function():
-if not valid_config():
-pytest.xfail("failing configuration (but should work)")
+    if not valid_config():
+        pytest.xfail("failing configuration (but should work)")
 ```
 This will unconditionally make test_function XFAIL. Note that no other code is executed after pytest.xfail call, differently from the marker. That’s because it is implemented internally by raising a known
 exception.
@@ -259,12 +259,12 @@ Test functions can receive fixture objects by naming them as an input argument. 
 import pytest
 @pytest.fixture
 def smtp():
-import smtplib
-return smtplib.SMTP("smtp.gmail.com", 587, timeout=5)
+    import smtplib
+    return smtplib.SMTP("smtp.gmail.com", 587, timeout=5)
 def test_ehlo(smtp):
-response, msg = smtp.ehlo()
-assert response == 250
-assert 0 # for demo purposes
+    response, msg = smtp.ehlo()
+    assert response == 250
+    assert 0 # for demo purposes
 ```
 Here, the test_ehlo needs the smtp fixture value. pytest will discover and call the @pytest.fixture marked
 smtp fixture function. Here is the exact protocol used by pytest to call the test function this way:
@@ -283,7 +283,7 @@ import pytest
 import smtplib
 @pytest.fixture(scope="module")
 def smtp():
-return smtplib.SMTP("smtp.gmail.com", 587, timeout=5)
+    return smtplib.SMTP("smtp.gmail.com", 587, timeout=5)
 ```
 You can even set the scope to “session”, “class” and  “function”.
 ## Fixture finalization / executing teardown code 
@@ -296,10 +296,10 @@ import pytest
 
 @pytest.fixture(scope="module")
 def smtp():
-	smtp = smtplib.SMTP("smtp.gmail.com", 587, timeout=5)
-	yield smtp # provide the fixture value  
-	print("teardown smtp") 
-	smtp.close()
+    smtp = smtplib.SMTP("smtp.gmail.com", 587, timeout=5)
+    yield smtp # provide the fixture value  
+    print("teardown smtp") 
+    smtp.close()
 ```
 The print and smtp.close() statements will execute when the last test in the module has finished execution, regardless of the exception status of the tests.
 
@@ -313,10 +313,10 @@ import smtplib
 @pytest.fixture(scope="module",
 params=["smtp.gmail.com", "mail.python.org"])
 def smtp(request):
-smtp = smtplib.SMTP(request.param, 587, timeout=5)
-yield smtp
-print ("finalizing %s" % smtp)
-smtp.close()
+    smtp = smtplib.SMTP(request.param, 587, timeout=5)
+    yield smtp
+    print ("finalizing %s" % smtp)
+    smtp.close()
  ```
 The main change is the declaration of params with @pytest.fixture, a list of values for each of which the
 fixture function will execute and can access a value via request.param. pytest will build a string that is the test ID for each fixture value in a parametrized fixture, e.g. test_ehlo[smtp.gmail.com] and test_ehlo[mail.python.org] in the above examples. These IDs can be used with -k to select specific cases to run, and they will also identify the specific case when one is failing. 
@@ -335,7 +335,7 @@ import pytest
 ("6*9", 42),
 ])
 def test_eval(test_input, expected):
-assert eval(test_input) == expected
+    assert eval(test_input) == expected
 ```
 Here, the @parametrize decorator defines three different (test_input,expected) tuples so that the
 test_eval function will run three times using them in turn:
@@ -418,10 +418,10 @@ If you want to assert that some code raises an exception you can use the raises 
 # content of test_sysexit.py
 import pytest
 def f():
-raise SystemExit(1)
+    raise SystemExit(1)
 def test_mytest():
-with pytest.raises(SystemExit):
-f()
+    with pytest.raises(SystemExit):
+        f()
 ```
 Running it with, this time in “quiet” reporting mode:
 ```
@@ -435,8 +435,8 @@ For functional tests one often needs to create some files and pass them to appli
 ```python
 # content of test_tmpdir.py
 def test_needsfiles(tmpdir):
-print (tmpdir)
-assert 0
+    print (tmpdir)
+    assert 0
 ```
 We list the name tmpdir in the test function signature and pytest will lookup and call a fixture factory to create the resource before performing the test function call. Let’s just run it:
 ```
@@ -499,10 +499,10 @@ Starting from version 3.1, pytest now automatically catches warnings during test
 # content of test_show_warnings.py
 import warnings
 def api_v1():
-warnings.warn(UserWarning("api v1, should use functions from v2"))
-return 1
+    warnings.warn(UserWarning("api v1, should use functions from v2"))
+    return 1
 def test_one():
-assert api_v1() == 1
+    assert api_v1() == 1
 ```
 Running pytest now produces this output:
 ```
@@ -533,8 +533,8 @@ You can check that code raises a particular warning using pytest.warns, which wo
 import warnings
 import pytest
 def test_warning():
-with pytest.warns(UserWarning):
-warnings.warn("my warning", UserWarning)
+    with pytest.warns(UserWarning):
+        warnings.warn("my warning", UserWarning)
 ```
 The test will fail if the warning in question is not raised.
 Doctest integration for modules and test files
