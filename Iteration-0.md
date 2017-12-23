@@ -53,7 +53,7 @@ Note: The story points and iteration details are put in ZenHub. The empty column
 |                          |          | III.6           |                       |                            |                           |
 | External Developers      | --       | IV.1            |                       |                            |                           |
 
-#Notes:
+# Notes:
 I see three major assumptions that are seeping into the requirements.
 
 ## Authentication of users
