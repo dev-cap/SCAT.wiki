@@ -1,1 +1,0 @@
-This is a short tutorial regarding unit testing with pytest framework
