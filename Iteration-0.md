@@ -21,7 +21,7 @@
 1.  As an experienced member of a Slack team, I want to apply graph summarization filters on social networks so that I can focus on the sub-networks of interest.
 # IV. External developers
 1.  As an external developer, I want to access the network analysis results via a RESTful API, so that I can easily integrate the analysis results into third-party tools
-# Potential Epics (to be paired with corresponding user stories):
+# Epics
  1. Social Network Construction - Option select between multiple methods of constructing a social network. The tentative methods to use for the construction of social networks are: mention graph, presence graph, mention graph with decaying edges, multi-layer graph with data from multiple teams of a channel.
 1.  As a user, I want to interactively explore the social network so that ________________________________.
 1.  User Digest - Digest/Summary of other’s member’s activities and topic advertise which shall improve communication
@@ -53,35 +53,10 @@ Note: The story points and iteration details are put in ZenHub. The empty column
 |                          |          | III.6           |                       |                            |                           |
 | External Developers      | --       | IV.1            |                       |                            |                           |
 
-# Notes:
-I see three major assumptions that are seeping into the requirements.
-
-## Authentication of users
-Some of the user stories assume that users are going to be authenticated. Authentication of users is cumbersome. I think authentication requires lots of bells and whistles which do not add fundamental value to the software we deliver. So we remove it from the requirements for now. All the existing user stories need to be rewritten such they they do not require authentication. Automatic labeling of users into (visitors), newcomers, experienced users is still okay. The admin functionality has to be rolled into a configuration file at the back end and invisible on the front-end. Another option is to create a low priority story that would help generate the admin config file; of course, we can use simple "secret password" based authentication only for the admin of the SCAT installation.
-
-## Source of data
- We can either receive the data from Slackarchive.io or Slack API. Initially, let's have the data read from the Slackarchive.io, finish all the other requirements. Only then, think about receiving data from Slack API. This would be relatively easy to get off the ground. We can move the Slack API-based collection of messages to the end. Even with integration of Slack API, it would only be to collect messages and analyse, not to provide real-time analysis.
-The Slackarchive.io has an obscure API for all of its channel archives. Initially, we can get a sample data file for a channel for a month and use it for analysis. In the mean time, we would either get permission from Slackarchive.io to download the data or download the data from Slackarchive.io very very slowly to avoid load issues to them. We can design SCAT to be independent of the data source.
-
-## Analysis and Messaging mix
- SCAT is exclusively an analysis platform. It might help to think SCAT as a tool to create analysis layer which only receives data from Slackarchive.io, but does not send any messages to the underlying Slack channel. In fact, sending messages to underlying Slack channel requires integration with Slack API which is low priority. A baseline analysis layer for us is: https://sna4Slack-bpgc.Slack.com/stats
 
 
 
-I suggest the following personas for the users:
-* Member - all members of a Slack team.
-* New members - members who started participating only recently (needs to be quantified)
-* Experienced members - regular team members
 
-
-
-## Epics 
-large, complex and vague user stories. Have one or more epics for each persona.
-
-Only ready user stories can be implemented. A user story is ready if it is clear, feasible and testable. Write acceptance tests for each user story, but only have a sketch of acceptance testing for an epic.
-Remember to write acceptance conditions for each user story. The acceptance conditions are the conditions under which the user story is considered satisfied. These acceptance conditions will be translated into acceptance tests.
-
-A user story is put under only one persona. If a user story makes sense for two personas, put the user story under a persona to which the story is more appropriate.
 
 
 
