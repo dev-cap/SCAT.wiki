@@ -34,3 +34,8 @@ def function_with_types_in_docstring(param1, param2):
         bool: The return value. True for success, False otherwise.
     """
 ```
+
+### References
+http://docs.python-guide.org/en/latest/writing/style/
+https://github.com/sympy/sympy/wiki/Development-workflow
+https://github.com/hblanks/zen-of-python-by-example
