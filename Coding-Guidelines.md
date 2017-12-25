@@ -41,3 +41,11 @@ http://docs.python-guide.org/en/latest/writing/style/
 https://github.com/sympy/sympy/wiki/Development-workflow
 
 https://github.com/hblanks/zen-of-python-by-example
+
+https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt
+
+https://docs.scipy.org/doc/scipy/reference/dev/index.html
+
+https://matplotlib.org/devel/contributing.html
+
+http://scikit-learn.org/stable/developers/index.html
