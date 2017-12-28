@@ -1,7 +1,7 @@
-- [User Stories](https://github.com/rohangoel96/Slack-Community-Analysis-Tool/issues?q=is%3Aissue+is%3Aopen+-label%3AEpic)
-- [Epics](https://github.com/rohangoel96/Slack-Community-Analysis-Tool/issues?q=is%3Aissue+is%3Aopen+label%3AEpic)
-- [Personas](https://github.com/rohangoel96/Slack-Community-Analysis-Tool/wiki/Personas)
-- [Sprints/Milestones](https://github.com/rohangoel96/Slack-Community-Analysis-Tool/milestones)
+- [User Stories](https://github.com/DeveloperCAP/SCAT/issues?q=is%3Aissue+is%3Aopen+-label%3AEpic)
+- [Epics](https://github.com/DeveloperCAP/SCAT/issues?q=is%3Aissue+is%3Aopen+label%3AEpic)
+- [Personas](https://github.com/DeveloperCAP/SCAT/wiki/Personas)
+- [Sprints/Milestones](https://github.com/DeveloperCAP/SCAT/milestones)
 
 
 ### References
