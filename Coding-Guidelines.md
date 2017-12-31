@@ -1,6 +1,8 @@
 ## Coding Conventions
 Follow the standard Style Guide for Python Code when writing code for SCAT, as explained by [PEP8](http://www.python.org/dev/peps/pep-0008)
 
+The following case convention is used in this project: module_name, package_name, ClassName, method_name, ExceptionName, function_name, GLOBAL_CONSTANT_NAME, global_var_name, instance_var_name, function_parameter_name, local_var_name, _private_var_name.
+
 Especially,
 - Use 4 spaces for indentation levels.
 - Use all lowercase function names with words separated by underscores. For example, you are encouraged to write Python functions using the naming convention 
