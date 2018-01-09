@@ -198,3 +198,8 @@ def step_impl(context, hand):
     context.dealer.hand = hand.split(',')
 ```
 The typed parameter {total:d} is more restrictive than the untyped {hand}, so it must come earlier in the file.
+
+# References
+* http://pythonhosted.org/behave/
+* http://www.bugging.io/comprehensive-bdd-stack-in-python-for-web-applications/
+* https://semaphoreci.com/community/tutorials/getting-started-with-behavior-testing-in-python-with-behave
