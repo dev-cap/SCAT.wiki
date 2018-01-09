@@ -2,8 +2,8 @@
 Behavior testing simply means that we should test how an application behaves in certain situations. 
 ## Prerequisites
 Before starting, make sure you have the following installed:
-Python 3.x 
-Behave 
+* Python 3.x 
+* Behave 
 ## Setting Up Your Environment
 This tutorial will walk you through writing tests for and coding a feature of a Twenty-One (or "Blackjack") game. Specifically, we'll be testing the logic for the dealer. To get started, create a root directory where your code will go, and then create the following directories and blank files:
 
