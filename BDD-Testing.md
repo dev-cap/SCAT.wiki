@@ -6,12 +6,13 @@ Python 3.x
 Behave 
 ## Setting Up Your Environment
 This tutorial will walk you through writing tests for and coding a feature of a Twenty-One (or "Blackjack") game. Specifically, we'll be testing the logic for the dealer. To get started, create a root directory where your code will go, and then create the following directories and blank files:
-.
-├── features
-│   ├── dealer.feature
-│   └── steps
-│       └── steps.py
-└── twentyone.py
+
+* ├── features
+* │   ├── dealer.feature
+* │   └── steps
+* │       └── steps.py
+* └── twentyone.py
+
 Here's a brief explanation of the files:
 dealer.feature: The written out tests for the dealer feature. 
 steps.py: The code that runs the tests in dealer.feature. 
@@ -21,16 +22,19 @@ Although behavioral tests do not require test-driven development, the two method
 ### Writing the Scenario
 Open dealer.feature and add the following first line:
 ```python
-Feature: The dealer for the game of 21```
+Feature: The dealer for the game of 21
+```
 The first test will be simple — when the round starts, the dealer should deal itself two cards. The word Behave uses to define a test is "Scenario", so go ahead and add the following line:
 ```python
-Scenario: Deal initial cards```
+Scenario: Deal initial cards
+```
 Before we write more, we need to understand the three phases of a basic Behave test: "Given", "When", and "Then". "Given" initializes a state, "When" describes an action, and "Then" states the expected outcome. 
 ```python
 Scenario: Deal initial cards
   Given a dealer
   When the round starts
-  Then the dealer gives itself two cards```
+  Then the dealer gives itself two cards
+```
 Now to see how Behave works, simply open a terminal in the root directory of your code and run the following command:
 behave
 You should see this output:
@@ -57,17 +61,20 @@ Behave suggests how to implement steps. You can think of a step as a task for Be
 The steps that Behave runs are written in Python and they are the link between the descriptive tests in .feature files and the actual application code. Go ahead and open steps.py and add the following imports:
 ```python
 from behave import *
-from twentyone import *```
+from twentyone import *
+```
 Behave steps use annotations that match the names of the phases. This is the first step as described in the scenario:
 ```python
 @given('a dealer')
 def step_impl(context):
-    context.dealer = Dealer()```
+    context.dealer = Dealer()
+```
 It's important to notice that the text inside of the annotation matches the scenario text exactly. If it doesn't match, the test cannot run.If you run behave again, you'll see the test fails, but now for a different reason: We haven't defined the Dealer class yet! 
 Now we will open twentyone.py and create a Dealer class:
 ```python
 class Dealer():
-    pass```
+    pass
+```
 Here are the next steps to add to steps.py:
 ```python
 @when('the round starts')
@@ -77,7 +84,8 @@ def step_impl(context):
 
 @then('the dealer gives itself two cards')
 def step_impl(context):
-    assert (len(context.dealer.hand) == 2)```
+    assert (len(context.dealer.hand) == 2)
+```
 Again, the annotation text matches the text in the scenario exactly. In the "when" step, we have access to the dealer created in "given" and we can now call a method on that object. Finally, in the "then" step, we still have access to the dealer, and we assert that the dealer has two cards in its hand.
 We defined two new pieces of code that need to be implemented: new_round() and hand. Switch back to twentyone.py and add the following to the Dealer class:
 ```python
@@ -86,7 +94,8 @@ class Dealer():
         self.hand = []
 
     def new_round(self):
-        self.hand = [_next_card(), _next_card()]```
+        self.hand = [_next_card(), _next_card()]
+```
 The _next_card() function will be defined as a top-level function of the module, along with a definition of the cards. At the top of the file, add the following:
 ```python
 import random
@@ -109,7 +118,8 @@ Feature: The dealer for the game of 21 # features/dealer.feature:1
 1 feature passed, 0 failed, 0 skipped
 1 scenario passed, 0 failed, 0 skipped
 3 steps passed, 0 failed, 0 skipped, 0 undefined
-Took 0m0.000s```
+Took 0m0.000s
+```
 ## Writing Tableized Tests
 Behave makes this easier to do by providing tools to create a tableized test instead of writing out each test separately. 
 Here is a test that checks several scenarios:
@@ -185,5 +195,6 @@ def step_impl(context, total):
 @given('a {hand}')
 def step_impl(context, hand):
     context.dealer = Dealer()
-    context.dealer.hand = hand.split(',')```
+    context.dealer.hand = hand.split(',')
+```
 The typed parameter {total:d} is more restrictive than the untyped {hand}, so it must come earlier in the file.
