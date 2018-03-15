@@ -559,6 +559,7 @@ REFERENCES:
 * http://codebasicshub.com/tutorial/python/pytest-introduction
 * http://codebasicshub.com/tutorial/python/pytest-skip-selectively-run-tests
 * http://codebasicshub.com/tutorial/python/pytest-fixtures
+* https://pytest.readthedocs.io/en/reorganize-docs/new-docs/user/naming_conventions.html
 
 
 
